@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Share Tech Mono', monospace;
+  color: #e0e0e0;
+  background: #000;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Animated dark background */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #111, #222 40%, #000);
+  background-size: 300% 300%;
+  animation: bgShift 25s ease infinite;
+  z-index: -3;
+}
+body::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  animation: flicker 8s infinite;
+  mix-blend-mode: overlay;
+  z-index: -2;
+}
+
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes flicker {
+  0%,100% { opacity: 0.25; }
+  45% { opacity: 0.35; }
+  50% { opacity: 0.15; }
+  55% { opacity: 0.4; }
+  70% { opacity: 0.2; }
+}
+
+header {
+  text-align: center;
+  padding: 3rem 2rem 2rem;
+}
+header h1 {
+  font-size: 3rem;
+  color: #c0c0c0;
+  text-shadow: 0 0 10px #fff, 0 0 20px #999;
+  animation: glitch 2.5s infinite;
+}
+header p {
+  font-size: 1.2rem;
+  color: #ff3b3b;
+  text-shadow: 0 0 5px #ff0000, 0 0 15px #800000;
+  animation: accessDenied 1.2s infinite;
+}
+nav {
+  margin-top: 1.5rem;
+}
+nav a {
+  margin: 0 1rem;
+  color: #e0e0e0;
+  text-decoration: none;
+  font-size: 1rem;
+}
+nav a:hover {
+  color: #00fff7;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 0 0 10px #fff, 0 0 20px #999; }
+  20% { text-shadow: -2px 0 #0ff, 2px 0 #f0f; }
+  40% { text-shadow: 2px 2px #0ff, -2px -2px #f0f; }
+  60% { text-shadow: 0 0 15px #fff, 0 0 30px #aaa; }
+  100% { text-shadow: 0 0 10px #fff, 0 0 20px #999; }
+}
+@keyframes accessDenied {
+  0%,100% { opacity: 1; }
+  40% { opacity: 0.2; }
+  50% { opacity: 1; }
+  60% { opacity: 0.3; }
+  80% { opacity: 0.8; }
+}
+
+/* Card style */
+.card {
+  background: rgba(20,20,20,0.7);
+  border: 1px solid rgba(200,200,200,0.3);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 600px;
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: 0 0 20px rgba(255,255,255,0.1);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: rotate(25deg);
+  animation: shineMove 6s infinite linear;
+}
+@keyframes shineMove {
+  0% { transform: translateX(-100%) rotate(25deg); }
+  100% { transform: translateX(100%) rotate(25deg); }
+}
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 40px rgba(255,255,255,0.2);
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  margin-top: 1rem;
+  background: rgba(50,50,50,0.8);
+  border: 1px solid rgba(180,180,180,0.5);
+  border-radius: 12px;
+  color: #ddd;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+  position: relative;
+  overflow: hidden;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+.btn:hover::before {
+  left: 100%;
+}
+.btn:hover {
+  background: rgba(80,80,80,0.9);
+  box-shadow: 0 0 15px rgba(200,200,200,0.3);
+}
+main {
+  padding: 2rem;
+}
+
+
+/* About section */
+.about {
+  max-width: 800px;
+  margin: 2rem auto;
+  text-align: center;
+  padding: 2rem;
+}
+.about h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #00fff7;
+  text-shadow: 0 0 5px #0ff, 0 0 10px #00fff7;
+  animation: glitch 3s infinite;
+}
+.about p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e0e0e0;
+  text-shadow: 0 0 5px rgba(255,255,255,0.2);
+  animation: accessDenied 6s infinite;
+}
+
+
+/* Navigation bar as sticky menu */
+nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(8px);
+  padding: 1rem 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+nav a {
+  margin: 0 1.5rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #e0e0e0;
+  text-decoration: none;
+  border: 1px solid rgba(0,255,247,0.4);
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  color: #00fff7;
+  background: rgba(0,255,247,0.1);
+  box-shadow: 0 0 10px #00fff7, 0 0 20px #0ff;
+  transform: scale(1.05);
+}
